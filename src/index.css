@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  
+  --font-sans: "Calibri", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Calibri", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    /* Clean Light Pastel Theme */
+    --background: 228 20% 95%; /* Light pastel grey-blue */
+    --foreground: 220 20% 25%; /* Darker soft text */
+    
+    /* Branding Colors */
+    --primary: 255 50% 55%; /* Acme style soft purple */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 0 0% 100%; /* Pure White */
+    --secondary-foreground: 220 20% 25%;
+    
+    --muted: 220 10% 92%;
+    --muted-foreground: 220 10% 55%;
+    
+    --accent: 255 50% 95%; /* Very light purple accent */
+    --accent-foreground: 255 50% 55%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 255 50% 55%;
+    
+    --radius: 0.75rem; /* Smoother, friendly corners */
+    
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 25%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 25%;
+  }
+
+  .dark {
+    /* Dark Theme */
+    --background: 220 25% 6%; 
+    --foreground: 228 20% 95%;
+    
+    --primary: 255 50% 65%;
+    --primary-foreground: 220 25% 6%;
+    
+    --secondary: 220 20% 10%;
+    --secondary-foreground: 228 20% 95%;
+    
+    --muted: 220 15% 14%;
+    --muted-foreground: 220 10% 65%;
+    
+    --accent: 255 40% 20%;
+    --accent-foreground: 255 50% 75%;
+    
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 228 20% 95%;
+
+    --border: 220 15% 14%;
+    --input: 220 15% 14%;
+    --ring: 255 50% 65%;
+
+    --card: 220 20% 10%;
+    --card-foreground: 228 20% 95%;
+    
+    --popover: 220 20% 10%;
+    --popover-foreground: 228 20% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground tracking-tight;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Custom Utilities for aesthetic */
+@layer utilities {
+  .luxury-panel {
+    @apply bg-card border border-border shadow-[0_4px_24px_rgb(0,0,0,0.03)] rounded-2xl relative overflow-hidden;
+  }
+  .luxury-glass {
+    @apply bg-background/80 backdrop-blur-xl border-b border-border/50;
+  }
+  .oval-mask {
+    mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cellipse cx='50' cy='50' rx='48' ry='48'/%3E%3C/svg%3E");
+    mask-size: cover;
+  }
+  .subtle-shadow {
+    box-shadow: 0 4px 24px -6px rgba(0,0,0,0.05);
+  }
+  .dark .subtle-shadow {
+    box-shadow: 0 4px 24px -6px rgba(0,0,0,0.4);
+  }
+}
